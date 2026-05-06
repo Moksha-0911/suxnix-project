@@ -2,6 +2,7 @@ import React from "react";
 import "../styles/Navbar.css";
 import cart from "../assets/images/cart-icon.png";
 import search from "../assets/images/search-icon.png";
+import { Link } from "react-router-dom";
 
 
 function Navbar() {
@@ -83,29 +84,29 @@ function Navbar() {
 
                       <ul className="sub-menu">
                         <li>
-                          <a href="/collections/all" className="site-nav level-1">
-                            <span>Our Shop</span>
-                          </a>
-                        </li>
+  <Link to="/shop" className="site-nav level-1">
+    <span>Our Shop</span>
+  </Link>
+</li>
                         <li>
-                          <a href="/products/amino-energy-health-2kg-copy" className="site-nav level-1">
+                          <Link to="/shop-details" className="site-nav level-1">
                             <span>Shop Details</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a href="/cart" className="site-nav level-1">
+                          <Link to="/cart" className="site-nav level-1">
                             <span>Cart Page</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a href="/account/login" className="site-nav level-1">
+                          <Link to="/login" className="site-nav level-1">
                             <span>Login Page</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a href="/account/register" className="site-nav level-1">
+                          <Link to="/register" className="site-nav level-1">
                             <span>Register</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
 

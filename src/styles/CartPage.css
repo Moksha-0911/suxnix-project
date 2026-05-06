@@ -1,0 +1,18 @@
+.cart-page-area {
+    padding: 70px 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+.cart-page-area .continue-shopping-btn {
+    font-size: 18px;
+    color: #FAA432;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.cart-page-area .continue-shopping-btn:hover {
+    color: #0D9B4D; /* Green color on hover as per theme */
+}

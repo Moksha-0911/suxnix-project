@@ -35,6 +35,7 @@ import blogthumb3 from "../assets/images/inner_blog_thumb01.webp";
 import testi from "../assets/images/testi_avatar01.webp";
 import testi2 from "../assets/images/testi_avatar02.webp";
 import testi3 from "../assets/images/testi_avatar03.webp";
+
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -836,69 +837,84 @@ function Hero() {
       </section>
       <section className="testimonial-area">
         <div className="testimonial-wrapper">
-        <img src={testimonial} className="testimonial" alt="" style={{paddingTop:"100px",paddingBottom:"100px"}}/>
+          <img src={testimonial} className="testimonial" alt="" />
         </div>
         <div className="testimonial-overlay">
           <div className="container">
             <div className="row">
-                <div className="col-xxl-8 col-xl-9 col-lg-11">
-                  <div className="testimonial-swiper">
-                    <div className="swiper-button-prev custom-arrow left">←</div>
-                      <div className="swiper-button-next custom-arrow right">→</div>
-                    <Swiper
-        spaceBetween={30}
-        centeredSlides={true}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-        pagination={{
-          clickable: true,
-        }}
-        navigation={{
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        }}
-        modules={[Autoplay, Pagination, Navigation]}
-        className="TestimonialSwiper"
-      >
-        {/* Slide 1 */}
-        <SwiperSlide>
-          <div className="testimonial-content">
-            <div className="stars">★★★★★</div>
+              <div className="col-xxl-8 col-xl-9 col-lg-11">
+                <div className="testimonial-swiper">
+                  <div className="swiper-button-prev custom-arrow left">←</div>
+                  <div className="swiper-button-next custom-arrow right">→</div>
+                  <Swiper
+                    spaceBetween={30}
+                    centeredSlides={true}
+                    loop={true}
+                    speed={3000}
+                    autoplay={{
+                      delay: 2500,
+                      disableOnInteraction: false,
+                    }}
+                    pagination={{
+                      clickable: true,
+                    }}
+                    navigation={{
+                      nextEl: ".swiper-button-next",
+                      prevEl: ".swiper-button-prev",
+                    }}
+                    modules={[Autoplay, Pagination, Navigation]}
+                    className="TestimonialSwiper"
+                  >
 
-            <p className="testimonial-text">
-              Becoming more involved in administration within the health system over the years...
-            </p>
+                    <SwiperSlide>
+                      <div className="testimonial-content">
+                        <div className="stars"><i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                        </div>
 
-            <img src={testi} className="testi" alt="" />
+                        <p className="testimonial-text">
+                          Becoming more involved in administration within the (MidMichigan) health system over the years, <br></br>I had been researching options for further education that would assist in this transition and fit my busy schedule
+                        </p>
 
-            <h4>JANETA COOPER</h4>
-          </div>
-        </SwiperSlide>
+                        <img src={testi} className="testi" alt="" />
 
-        {/* Slide 2 */}
-        <SwiperSlide>
-          <div className="testimonial-content">
-            <div className="stars">★★★★★</div>
-            <p className="testimonial-text">Second testimonial...</p>
-            <img src={testi2} className="testi" alt="" />
-            <h4>JANETA COOPER</h4>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="testimonial-content">
-            <div className="stars">★★★★★</div>
-            <p className="testimonial-text">Second testimonial...</p>
-            <img src={testi3} className="testi" alt="" />
-            <h4>JANETA COOPER</h4>
-          </div>
-        </SwiperSlide>
+                        <h4 className="name">LAMPOR KOOPER</h4>
+                      </div>
+                    </SwiperSlide>
 
-        
-      </Swiper>
-                  </div>
+
+                    <SwiperSlide>
+                      <div className="testimonial-content">
+                        <div className="stars"><i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i></div>
+                        <p className="testimonial-text">Becoming more involved in administration within the (MidMichigan) health system over the years, <br></br>I had been researching options for further education that would assist in this transition and fit my busy schedule</p>
+                        <img src={testi2} className="testi" alt="" />
+                        <h4 className="name">JANETA COOPER</h4>
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      <div className="testimonial-content">
+                        <div className="stars"><i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i>
+                          <i className="fas fa-star"></i></div>
+                        <p className="testimonial-text">Becoming more involved in administration within the (MidMichigan) health system over the years, <br></br>I had been researching options for further education that would assist in this transition and fit my busy schedule</p>
+                        <img src={testi3} className="testi" alt="" />
+                        <h4 className="name">JANETA COOPER</h4>
+                      </div>
+                    </SwiperSlide>
+
+
+                  </Swiper>
                 </div>
+              </div>
             </div>
           </div>
         </div>
@@ -915,7 +931,7 @@ function Hero() {
                 <div className="blog-post-item">
                   <a href="https://suxnix-dev.myshopify.com/blogs/news/laboris-nisi-ut-aliquip-ex-ea-commodo-consequat-duis-aute-irure-dolor"></a></div>
                 <div className="blog-post-thumb">
-                  <img src={blogthumb} className="blogthumb" alt="" style={{width:"90px",height:"90px"}}/>
+                  <img src={blogthumb} className="blogthumb" alt="" style={{ width: "90px", height: "90px" }} />
                   <div className="blog-post-content">
                     <div className="content-top">
                       <div className="tags">
@@ -949,7 +965,7 @@ function Hero() {
                 <div className="blog-post-item">
                   <a href="https://suxnix-dev.myshopify.com/blogs/news/laboris-nisi-ut-aliquip-ex-ea-commodo-consequat-duis-aute-irure-dolor"></a></div>
                 <div className="blog-post-thumb">
-                  <img src={blogthumb2} className="blogthumb" alt="" style={{width:"90px",height:"90px"}}/>
+                  <img src={blogthumb2} className="blogthumb" alt="" style={{ width: "90px", height: "90px" }} />
                   <div className="blog-post-content">
                     <div className="content-top">
                       <div className="tags">
@@ -983,7 +999,7 @@ function Hero() {
                 <div className="blog-post-item">
                   <a href="https://suxnix-dev.myshopify.com/blogs/news/laboris-nisi-ut-aliquip-ex-ea-commodo-consequat-duis-aute-irure-dolor"></a></div>
                 <div className="blog-post-thumb">
-                  <img src={blogthumb3} className="blogthumb" alt="" style={{width:"90px",height:"90px"}}/>
+                  <img src={blogthumb3} className="blogthumb" alt="" style={{ width: "90px", height: "90px" }} />
                   <div className="blog-post-content">
                     <div className="content-top">
                       <div className="tags">
