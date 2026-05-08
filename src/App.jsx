@@ -5,6 +5,9 @@ import ShopDetails from "./pages/ShopDetails.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import OurBlog from "./pages/OurBlog.jsx";
+import BlogDetails from "./pages/BlogDetails.jsx";
+import ContactUs from "./pages/ContactUs.jsx";
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
@@ -24,13 +27,22 @@ function App() {
       <Routes>
         {/* Home Page */}
         <Route path="/" element={<Hero />} />
-
         {/* Shop Page */}
         <Route path="/shop" element={<Shop />} />
+        {/* Shop Details Page */}
         <Route path="/shop-details" element={<ShopDetails />} />
+        {/* Cart Page */}
         <Route path="/cart" element={<CartPage />} />
+        {/* Login Page */}
         <Route path="/login" element={<LoginPage />} />
+        {/* Register Page */}
         <Route path="/register" element={<RegisterPage />} />
+        {/* Blog Page */}
+        <Route path="/our-blog" element={<OurBlog />} />
+        {/* Blog Details Page */}
+        <Route path="/blog-details" element={<BlogDetails />} />
+        {/* Contact Us Page */}
+        <Route path="/contact-us" element={<ContactUs />} />
       </Routes>
 
       <Footer />

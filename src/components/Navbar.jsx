@@ -29,9 +29,9 @@ function Navbar() {
 
                 <div className="navbar-wrap main-menu d-none d-xl-flex">
                   <ul className="navigation">
-                    
+
                     <li className="level0 menu-item-has-children">
-                      <a className="not-links section-link" role="link" style={{fontSize :"20px", color:"grey"}}>
+                      <a className="not-links section-link" role="link" style={{ fontSize: "20px", color: "grey" }}>
                         Home
                       </a>
                       <div className="open-children-toggle"></div>
@@ -55,28 +55,28 @@ function Navbar() {
                       </ul>
 
                       <div className="dropdown-btn">
-                        
+
                       </div>
                     </li>
 
                     <li>
-                      <a className="section-link" href="/#features" style={{fontSize :"20px", color:"grey"}}>Features</a>
+                      <a className="section-link" href="/#features" style={{ fontSize: "20px", color: "grey" }}>Features</a>
                     </li>
 
                     <li>
-                      <a className="section-link" href="/#product" style={{fontSize :"20px", color:"grey"}}>Product</a>
+                      <a className="section-link" href="/#product" style={{ fontSize: "20px", color: "grey" }}>Product</a>
                     </li>
 
                     <li>
-                      <a className="section-link" href="/#ingredient" style={{fontSize :"20px", color:"grey"}}>Ingredient</a>
+                      <a className="section-link" href="/#ingredient" style={{ fontSize: "20px", color: "grey" }}>Ingredient</a>
                     </li>
 
                     <li>
-                      <a className="section-link" href="/#pricing" style={{fontSize :"20px", color:"grey"}}>Pricing</a>
+                      <a className="section-link" href="/#pricing" style={{ fontSize: "20px", color: "grey" }}>Pricing</a>
                     </li>
 
                     <li className="level0 menu-item-has-children">
-                      <a className="not-links section-link" role="link" style={{fontSize :"20px", color:"grey"}}>
+                      <a className="not-links section-link" role="link" style={{ fontSize: "20px", color: "grey" }}>
                         Shop
                       </a>
 
@@ -84,10 +84,10 @@ function Navbar() {
 
                       <ul className="sub-menu">
                         <li>
-  <Link to="/shop" className="site-nav level-1">
-    <span>Our Shop</span>
-  </Link>
-</li>
+                          <Link to="/shop" className="site-nav level-1">
+                            <span>Our Shop</span>
+                          </Link>
+                        </li>
                         <li>
                           <Link to="/shop-details" className="site-nav level-1">
                             <span>Shop Details</span>
@@ -111,12 +111,12 @@ function Navbar() {
                       </ul>
 
                       <div className="dropdown-btn">
-                        
+
                       </div>
                     </li>
 
                     <li className="level0 menu-item-has-children">
-                      <a className="not-links section-link" role="link" style={{fontSize :"20px", color:"grey"}}>
+                      <a className="not-links section-link" role="link" style={{ fontSize: "20px", color: "grey" }}>
                         News
                       </a>
 
@@ -124,24 +124,24 @@ function Navbar() {
 
                       <ul className="sub-menu">
                         <li>
-                          <a href="/blogs/news" className="site-nav level-1">
+                          <Link to="/our-blog" className="site-nav level-1">
                             <span>Our Blog</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a href="/blogs/news/adipisicing-elit-sed-do-eiusmod-tempor-incididunt-ut-labore-et-dolore" className="site-nav level-1">
+                          <Link to="/blog-details" className="site-nav level-1">
                             <span>Blog Details</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
 
                       <div className="dropdown-btn">
-                       
+
                       </div>
                     </li>
 
                     <li>
-                      <a className="section-link" href="/pages/contact" style={{fontSize :"20px", color:"grey"}}>Contacts</a>
+                      <Link to="/contact-us" className="section-link" style={{ fontSize: "20px", color: "grey" }}>Contacts</Link>
                     </li>
 
                   </ul>
@@ -151,11 +151,11 @@ function Navbar() {
                   <ul>
                     <li className="header-shop-cart">
                       <a href="#" className="cart-count">
-                        
-                        <img src={cart} className="cart" alt="" style={{width:"30px" , height:"30px"}}/>
+
+                        <img src={cart} className="cart" alt="" style={{ width: "30px", height: "30px" }} />
                         <span className="mini-cart-count">0</span>
                       </a>
-                     
+
                       <div className="header-mini-cart">
                         <ul className="woocommerce-mini-cart cart_list product_list_widget list-wrap cartminiwidget">
                           <li className="empty-cart-message">
@@ -176,7 +176,7 @@ function Navbar() {
                     </li>
 
                     <li className="header-search">
-                       <img src={search} className="search" alt="" style={{width:"30px" , height:"30px"}}/>
+                      <img src={search} className="search" alt="" style={{ width: "30px", height: "30px" }} />
                     </li>
 
                     <li className="offCanvas-btn d-none d-xl-block">
@@ -193,10 +193,10 @@ function Navbar() {
 
           </div>
         </div>
-        
+
       </div>
     </div>
-    
+
   );
 }
 
