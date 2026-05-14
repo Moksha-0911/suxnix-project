@@ -556,6 +556,7 @@ form {
     margin-left: 15px;
     opacity: 0;
     visibility: hidden;
+    text-transform: capitalize;
 }
 .btn {
     background: #FAA432 none repeat scroll 0 0;

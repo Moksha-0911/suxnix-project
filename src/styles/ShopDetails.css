@@ -203,6 +203,9 @@
     transition: all 0.3s ease;
     font-size: 14px;
 }
+.shop-details-qty-wrapper .add-to-cart-btn:hover{
+    background: #faa432;
+}
 
 .product-meta-wrapper {
     display: flex;

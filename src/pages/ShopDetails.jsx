@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useCart } from '../context/CartContext';
+import { useNavigate } from 'react-router-dom';
 import "../styles/Shop.css";
 import "../styles/ShopDetails.css";
 import videoshapeone from "../assets/images/video_shape01.avif";
@@ -9,8 +11,17 @@ import shopDetailsThumb06 from "../assets/images/shop-details-thumb06.webp";
 import shopDetailsThumb07 from "../assets/images/shop-details-thumb07.webp";
 
 const ShopDetails = () => {
+    const { addToCart, updateQuantity, cartItems } = useCart();
+    const navigate = useNavigate();
     const [mainImage, setMainImage] = useState(shopDetailsThumb03);
     const [quantity, setQuantity] = useState(1);
+
+    const productData = {
+        id: 7827143852089,
+        title: "Antiaging and Longevity",
+        price: 49.99,
+        image: shopDetailsThumb03
+    };
 
     const thumbnails = [
         shopDetailsThumb03,
@@ -135,7 +146,14 @@ const ShopDetails = () => {
                                         <input type="text" value={quantity} readOnly />
                                         <div className="inc qtybutton" onClick={() => handleQuantityChange('inc')}>+</div>
                                     </div>
-                                    <button className="add-to-cart-btn">
+                                    <button 
+                                        className="add-to-cart-btn"
+                                        onClick={() => {
+                                            for(let i=0; i<quantity; i++) {
+                                                addToCart(productData);
+                                            }
+                                        }}
+                                    >
                                         ADD TO CART
                                     </button>
                                 </div>
@@ -274,8 +292,31 @@ const ShopDetails = () => {
                                         <span>(0)</span>
                                     </div>
                                     <div className="product-action" style={{ display: 'flex', alignItems: 'center' }}>
-                                        <button className="cart-btn"><i className="fas fa-shopping-basket"></i></button>
-                                        <a href="#" className="buy-now-btn">Buy Now</a>
+                                        <button 
+                                            className="cart-btn"
+                                            onClick={() => addToCart({
+                                                id: 1,
+                                                title: "SERIOUR MASS 2KG",
+                                                price: 49.99,
+                                                image: shopDetailsThumb03
+                                            })}
+                                        >
+                                            <i className="fas fa-shopping-basket"></i>
+                                        </button>
+                                        <button 
+                                            className="buy-now-btn"
+                                            onClick={() => {
+                                                addToCart({
+                                                    id: 1,
+                                                    title: "SERIOUR MASS 2KG",
+                                                    price: 49.99,
+                                                    image: shopDetailsThumb03
+                                                });
+                                                navigate('/cart');
+                                            }}
+                                        >
+                                            Buy Now
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -292,8 +333,31 @@ const ShopDetails = () => {
                                         <span>(0)</span>
                                     </div>
                                     <div className="product-action" style={{ display: 'flex', alignItems: 'center' }}>
-                                        <button className="cart-btn"><i className="fas fa-shopping-basket"></i></button>
-                                        <a href="#" className="buy-now-btn">Buy Now</a>
+                                        <button 
+                                            className="cart-btn"
+                                            onClick={() => addToCart({
+                                                id: 2,
+                                                title: "WHEY PROTEIN POWDER",
+                                                price: 49.99,
+                                                image: shopDetailsThumb04
+                                            })}
+                                        >
+                                            <i className="fas fa-shopping-basket"></i>
+                                        </button>
+                                        <button 
+                                            className="buy-now-btn"
+                                            onClick={() => {
+                                                addToCart({
+                                                    id: 2,
+                                                    title: "WHEY PROTEIN POWDER",
+                                                    price: 49.99,
+                                                    image: shopDetailsThumb04
+                                                });
+                                                navigate('/cart');
+                                            }}
+                                        >
+                                            Buy Now
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -310,8 +374,31 @@ const ShopDetails = () => {
                                         <span>(0)</span>
                                     </div>
                                     <div className="product-action" style={{ display: 'flex', alignItems: 'center' }}>
-                                        <button className="cart-btn"><i className="fas fa-shopping-basket"></i></button>
-                                        <a href="#" className="buy-now-btn">Buy Now</a>
+                                        <button 
+                                            className="cart-btn"
+                                            onClick={() => addToCart({
+                                                id: 3,
+                                                title: "SERIOUR MASS 2KG",
+                                                price: 49.99,
+                                                image: shopDetailsThumb06
+                                            })}
+                                        >
+                                            <i className="fas fa-shopping-basket"></i>
+                                        </button>
+                                        <button 
+                                            className="buy-now-btn"
+                                            onClick={() => {
+                                                addToCart({
+                                                    id: 3,
+                                                    title: "SERIOUR MASS 2KG",
+                                                    price: 49.99,
+                                                    image: shopDetailsThumb06
+                                                });
+                                                navigate('/cart');
+                                            }}
+                                        >
+                                            Buy Now
+                                        </button>
                                     </div>
                                 </div>
                             </div>

@@ -8,6 +8,8 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import OurBlog from "./pages/OurBlog.jsx";
 import BlogDetails from "./pages/BlogDetails.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
+import SearchResults from "./pages/SearchResults.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
@@ -16,11 +18,14 @@ import Shop from "./pages/Shop.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
+import { CartProvider } from "./context/CartContext.jsx";
+
+
 // const Shop = () => <h2>Shop Page</h2>;
 
 function App() {
   return (
-    <>
+    <CartProvider>
      <BrowserRouter>
       <Navbar />
 
@@ -43,13 +48,15 @@ function App() {
         <Route path="/blog-details" element={<BlogDetails />} />
         {/* Contact Us Page */}
         <Route path="/contact-us" element={<ContactUs />} />
+        {/* Search Results Page */}
+        <Route path="/search" element={<SearchResults />} />
+        {/* Product Details Page */}
+        <Route path="/product/:id" element={<ProductDetails />} />
       </Routes>
 
       <Footer />
     </BrowserRouter>
-    
-      
-    </>
+    </CartProvider>
   );
 }
 

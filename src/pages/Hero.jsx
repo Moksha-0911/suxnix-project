@@ -1,4 +1,7 @@
 import React from "react";
+import { useCart } from "../context/CartContext";
+import { useNavigate, Link } from "react-router-dom";
+import { products } from "../data/products";
 import "../styles/Hero.css";
 import moksha from "../assets/images/protien-jars.png";
 import product from "../assets/images/rounded-leaf.png";
@@ -35,7 +38,10 @@ import blogthumb3 from "../assets/images/inner_blog_thumb01.webp";
 import testi from "../assets/images/testi_avatar01.webp";
 import testi2 from "../assets/images/testi_avatar02.webp";
 import testi3 from "../assets/images/testi_avatar03.webp";
-
+import banner3 from "../assets/images/banner_shape03.avif";
+import banner4 from "../assets/images/banner_shape04.avif";
+import featureShape1 from "../assets/images/features_shape01.avif";
+import featureShape2 from "../assets/images/features_shape02.avif";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -45,7 +51,11 @@ import massmax from "../assets/images/mass-maxx.webp";
 import tealeaf3 from "../assets/images/tea-leaf3.webp";
 import testimonial from "../assets/images/testimonial_bg.webp";
 
+
 function Hero() {
+  console.log(products)
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   return (
     <main>
 
@@ -82,7 +92,7 @@ function Hero() {
           <div className="col-xxl-8 col-xl-7 col-lg-8 col-md-10">
             <div className="banner-content text-center">
 
-
+                 
               <p className="banner-caption">
                 .. Increased Energy With SUXNIX ..
               </p>
@@ -100,6 +110,8 @@ function Hero() {
             <div className="banner-content">
               <img src={moksha} className="protien" alt="" />
               <img src={product} className="leaf" alt="" />
+              <img src={banner3} className="scoop" alt="" />
+              <img src={banner4} className="bowl" alt="" />
             </div>
           </div>
         </div>
@@ -118,146 +130,98 @@ function Hero() {
         <div className="brand-swiper">
           <div className="container">
             <Swiper
-              disableOnInteraction:false
               spaceBetween={30}
               slidesPerView={6}
               loop={true}
               centeredSlides={true}
               autoplay={{
                 delay: 2500,
+                disableOnInteraction: false,
               }} modules={[Autoplay]}
-              className="mySwiper"
+              className="brandSwiper"
             >
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand1} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand1} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand2} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand2} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand3} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand3} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand4} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand4} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand5} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand5} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand6} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand6} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand1} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand1} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand2} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand2} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand3} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand3} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand4} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand4} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand5} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand5} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
               <SwiperSlide>
-                <div className="row">
-                  <div className="col-sm-2">
-                    <div className="brand-item">
-                      <a href="">
-                        <img src={brand6} className="brand-1" alt="" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="brand-item">
+                  <a href="#">
+                    <img src={brand6} alt="brand" />
+                  </a>
                 </div>
               </SwiperSlide>
             </Swiper>
@@ -265,11 +229,17 @@ function Hero() {
         </div>
       </div>
 
-      {/* ===== FEATURES SECTION START ===== */}
       <section
+        id="features"
         className="features-area"
-        style={{ backgroundImage: `url(${yourGreenBgImage})` }}
+        style={{ backgroundImage: `url(${yourGreenBgImage})`, position: "relative" }}
       >
+        <div className="features-shape-one">
+          <img src={featureShape1} alt="" />
+        </div>
+        <div className="features-shape-two">
+          <img src={featureShape2} alt="" />
+        </div>
         <div className="container">
           <div className="row align-items-center">
 
@@ -278,25 +248,25 @@ function Hero() {
               <div className="features-left">
 
                 <div className="feature-item">
-                  <div className="icon"><i className="fa-solid fa-apple-whole"></i></div>
+                  <div className="icon"><i className="fas fa-apple-alt"></i></div>
                   <h4>MULTI FRUITS FLAVOUR</h4>
                   <p>A thing added to something else in order to complete or enhance it.</p>
                 </div>
 
                 <div className="feature-item">
-                  <div className="icon"><i className="fa-solid fa-flask"></i></div>
+                  <div className="icon"><i className="fas fa-flask"></i></div>
                   <h4>FLOWER FORMULA</h4>
                   <p>A thing added to something else in order to complete or enhance it.</p>
                 </div>
 
                 <div className="feature-item">
-                  <div className="icon"><i className="fa-solid fa-weight-scale"></i></div>
+                  <div className="icon"><i className="fas fa-balance-scale"></i></div>
                   <h4>FISHBONE DIAGRAM</h4>
                   <p>A thing added to something else in order to complete or enhance it.</p>
                 </div>
 
                 <div className="feature-item">
-                  <div className="icon"><i className="fa-solid fa-dumbbell"></i></div>
+                  <div className="icon"><i className="fas fa-shield-alt"></i></div>
                   <h4>100% FAT BLASTING</h4>
                   <p>A thing added to something else in order to complete or enhance it.</p>
                 </div>
@@ -312,7 +282,7 @@ function Hero() {
           </div>
         </div>
       </section>
-      <div className="container" style={{ position: "relative" }}>
+      <div id="product" className="container" style={{ position: "relative" }}>
         <div className="features-products-wrap">
           <div className="row justify-content-center">
             <div className="col-lg-6 col-md-8">
@@ -335,7 +305,7 @@ function Hero() {
 
                   <span className="price">
                     $89.99
-                    <span className="old-price" style={{ color: "orange" }}>&nbsp; $117.99</span></span>
+                    <span className="old-price">&nbsp; $117.99</span></span>
                 </div>
               </div>
             </div>
@@ -364,7 +334,7 @@ function Hero() {
                   <a href="" class="btn-btn">Shop Now</a>
                   <span className="price">
                     $59.99&nbsp;
-                    <span className="old-price" style={{ color: "orange" }}>$79.99</span></span>
+                    <span className="old-price">$79.99</span></span>
                 </div>
               </div>
             </div>
@@ -394,7 +364,7 @@ function Hero() {
 
                   <span className="price">
                     $89.99
-                    <span className="old-price" style={{ color: "orange" }}>&nbsp; $117.99</span></span>
+                    <span className="old-price">&nbsp; $117.99</span></span>
                 </div>
               </div>
             </div>
@@ -425,131 +395,54 @@ function Hero() {
                   modules={[Autoplay, Pagination, Navigation]}
                   className="mySwiper ProteinJarSwipe"
                 >
-                  <SwiperSlide>
-                    <div className="slick-clone">
-                      <div className="home-shop-item">
-                        <div className="home-shop-thumb">
-                          <a href="">
-                            <img src={homeshop1} className="homeshop" alt="" />
-                          </a>
-                          <div className="shop-thumb-shape gray"></div>
-                        </div>
-                        <div className="home-shop-content">
-                          <h4 className="title">
-                            <a href="">Whey Protein Powder</a>
-                          </h4>
-                          <span className="home-shop-price">Tk 49.99</span>
-                          <div className="home-shop-rating">
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star-half-alt"></i>
+                  {products.map((item) => (
+                    <SwiperSlide key={item.id}>
+                      <div className="slick-clone">
+                        <div className="home-shop-item">
+                          <div className="home-shop-thumb">
+                            <Link to={`/product/${item.id}`}>
+                              <img src={item.image} className="homeshop" alt={item.title} />
+                            </Link>
+                            <div className={`shop-thumb-shape ${item.id % 2 === 0 ? 'purple' : 'green'}`}></div>
+                          </div>
+                          <div className="home-shop-content">
+                            <h4 className="title">
+                              <Link to={`/product/${item.id}`}>{item.title}</Link>
+                            </h4>
+                            <span className="home-shop-price">Tk {item.price}</span>
+                            <div className="home-shop-rating">
+                              {[...Array(5)].map((_, i) => (
+                                <i 
+                                  key={i} 
+                                  className={i < Math.floor(item.rating) ? "fas fa-star" : (i < Math.ceil(item.rating) ? "fas fa-star-half-alt" : "far fa-star")} 
+                                  style={{color:"#faa432"}}
+                                ></i>
+                              ))}
+                              <span>({item.reviews})</span>
+                            </div>
+                            <div className="home-shop-action">
+                              <button 
+                                className="cart-btn"
+                                onClick={() => addToCart(item)}
+                              >
+                                <i className="fas fa-shopping-basket"></i>
+                              </button>
+                              <button 
+                                className="buy-now-btn"
+                                onClick={() => {
+                                  addToCart(item);
+                                  navigate('/cart');
+                                }}
+                              >
+                                Buy Now
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <div className="slick-clone">
-                      <div className="home-shop-item">
-                        <div className="home-shop-thumb">
-                          <a href="">
-                            <img src={homeshop2} className="homeshop" alt="" />
-                          </a>
-                          <div className="shop-thumb-shape gray"></div>
-                        </div>
-                        <div className="home-shop-content">
-                          <h4 className="title">
-                            <a href="">Whey Protein Powder</a>
-                          </h4>
-                          <span className="home-shop-price">Tk 49.99</span>
-                          <div className="home-shop-rating">
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star-half-alt"></i>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <div className="slick-clone">
-                      <div className="home-shop-item">
-                        <div className="home-shop-thumb">
-                          <a href="">
-                            <img src={homeshop3} className="homeshop" alt="" />
-                          </a>
-                          <div className="shop-thumb-shape gray"></div>
-                        </div>
-                        <div className="home-shop-content">
-                          <h4 className="title">
-                            <a href="">Whey Protein Powder</a>
-                          </h4>
-                          <span className="home-shop-price">Tk 49.99</span>
-                          <div className="home-shop-rating">
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star-half-alt"></i>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <div className="slick-clone">
-                      <div className="home-shop-item">
-                        <div className="home-shop-thumb">
-                          <a href="">
-                            <img src={homeshop4} className="homeshop" alt="" />
-                          </a>
-                          <div className="shop-thumb-shape gray"></div>
-                        </div>
-                        <div className="home-shop-content">
-                          <h4 className="title">
-                            <a href="">Whey Protein Powder</a>
-                          </h4>
-                          <span className="home-shop-price">Tk 49.99</span>
-                          <div className="home-shop-rating">
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star-half-alt"></i>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <div className="slick-clone">
-                      <div className="home-shop-item">
-                        <div className="home-shop-thumb">
-                          <a href="">
-                            <img src={homeshop3} className="homeshop" alt="" />
-                          </a>
-                          <div className="shop-thumb-shape gray"></div>
-                        </div>
-                        <div className="home-shop-content">
-                          <h4 className="title">
-                            <a href="">Whey Protein Powder</a>
-                          </h4>
-                          <span className="home-shop-price">Tk 49.99</span>
-                          <div className="home-shop-rating">
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star"></i>
-                            <i className="fas fa-star-half-alt"></i>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </SwiperSlide>
+                    </SwiperSlide>
+                  ))}
+
                 </Swiper>
               </div>
             </div>
@@ -621,7 +514,7 @@ function Hero() {
             </div>
           </div></div>
       </div>
-      <div className="container">
+      <div id="ingredient" className="container">
         <div className="row" style={{ alignItems: "center", justifyContent: "center" }}>
           <div className="col-xl-5 col-lg-6 col-md-7">
             <div className="ingredients-img" style={{ position: "relative" }}>
@@ -723,7 +616,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <section className="price-section">
+      <section id="pricing" className="price-section">
         <div className="container" style={{ position: "relative" }}>
           <div className="row">
             <div className="col-lg-4 col-md-6 col-sm-9">

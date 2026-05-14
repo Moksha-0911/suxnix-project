@@ -6,16 +6,26 @@ import videoshapetwo from "../assets/images/video_shape02.avif";
 import postthumbone from "../assets/images/post_thumb06.avif";
 import postthumbtwo from "../assets/images/post_thumb02.avif";
 import postthumbthree from "../assets/images/post_thumb05.avif";
-import innershopthumbone from "../assets/images/inner_shop_thumb01.avif";
-import innershopthumbtwo from "../assets/images/inner_shop_thumb02.avif";
-import innershopthumbthree from "../assets/images/inner_shop_thumb03.avif";
-import innershopthumbfour from "../assets/images/inner_shop_thumb04.avif";
-import innershopthumbfive from "../assets/images/inner_shop_thumb05.avif";
-import innershopthumbsix from "../assets/images/inner_shop_thumb02 (1).avif";
-import innershopthumbseven from "../assets/images/inner_shop_thumb03(1).avif";
-import innershopthumbeight from "../assets/images/inner_shop_thumb06.avif";
+import { useCart } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
+import { products } from "../data/products";
 
 function Shop() {
+    const { addToCart } = useCart();
+    const navigate = useNavigate();
+
+
+    const handleAddToCart = (e, product) => {
+        e.preventDefault();
+        addToCart(product);
+    };
+
+    const handleBuyNow = (e, product) => {
+        e.preventDefault();
+        addToCart(product);
+        navigate("/cart");
+    };
+
     return (
 
         <main>
@@ -84,256 +94,46 @@ function Shop() {
                             </div>
                             <div className="suxnix-shop-product-main">
                                 <div className="row">
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbone} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Fat Burners</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Amino Energy Health 2kg</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 59.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">
-                                                        Buy Now
+                                    {products.map((product) => (
+                                        <div className="col-lg-4" key={product.id}>
+                                            <div className="inner-shop-item">
+                                                <div className="inner-shop-thumb">
+                                                    <a href="">
+                                                        <img src={product.image} className="inner-shop-thumb" alt={product.title} />
                                                     </a>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbtwo} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Nutrition</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Antiaging and Longevity</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
+                                                <div className="inner-shop-content">
+                                                    <div className="shop-item-cat">
+                                                        <a href="">{product.category}</a>
+                                                    </div>
+                                                    <h4 className="inner-shop-title">
+                                                        <a href="">{product.title}</a>
+                                                    </h4>
+                                                    <span className="inner-shop-price">Tk {product.price}</span>
+                                                    <div className="inner-shop-rating"></div>
+                                                    <div className="shop-content-bottom">
+                                                        <div className="add-to-cart-rendom">
+                                                            <button
+                                                                type="button"
+                                                                className="shop-cart"
+                                                                style={{ border: "none" }}
+                                                                onClick={(e) => handleAddToCart(e, product)}
+                                                            >
+                                                                <i className="fas fa-shopping-basket"></i>
+                                                            </button>
+                                                        </div>
+                                                        <button
+                                                            className="btn2 btn"
+                                                            onClick={(e) => handleBuyNow(e, product)}
+                                                            style={{ border: "none" }}
+                                                        >
+                                                            Buy Now
                                                         </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbthree} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Burners</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Box Full Of Muscles</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbfour} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Medicine</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Protein Powder 2kg</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbfive} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Fat Burners</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Seriour Mass 2kg</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbsix} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Nutrition</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Seriour Mass 2kg</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbseven} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Suxnix Natural Vitamin Supplement</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 29.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="col-lg-4">
-                                        <div className="inner-shop-item">
-                                            <div className="inner-shop-thumb">
-                                                <a href="">
-                                                    <img src={innershopthumbeight} className="inner-shop-thumb" alt="" />
-                                                </a>
-                                            </div>
-                                            <div className="inner-shop-content">
-                                                <div className="shop-item-cat">
-                                                    <a href="">Nutrition</a>
-                                                </div>
-                                                <h4 className="inner-shop-title">
-                                                    <a href="">Whey Protein Powder</a>
-                                                </h4>
-                                                <span className="inner-shop-price">Tk 49.99</span>
-                                                <div className="inner-shop-rating"></div>
-                                                <div className="shop-content-bottom">
-                                                    <form className="add-to-cart-rendom">
-                                                        <input type="hidden" name="id" value="44232253898809" />
-                                                        <input type="hidden" name="quantity" value="1" />
-                                                        <button type="submit" className="shop-cart" style={{ border: "none" }}>
-                                                            <i className="flaticon-shopping-cart-1">
-
-                                                            </i>
-                                                        </button>
-                                                    </form>
-                                                    <a href="" className="btn2 btn">Buy Now</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>

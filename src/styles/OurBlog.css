@@ -570,16 +570,18 @@
 }
 
 .tweet-content p a {
-    color: #0D9B4D;
+    color: #FAA432 !important;
     text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
 }
 
 .tweet-date {
     display: block;
-    font-size: 14px;
+    font-size: 13px !important;
     font-weight: 700;
     color: #222222;
-    text-transform: uppercase;
+    text-transform: capitalize !important;
 }
 
 /* Instagram Feeds Widget */
